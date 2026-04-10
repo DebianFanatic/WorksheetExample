@@ -1,0 +1,42 @@
+% preamble.tex
+
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+
+\usepackage{dashrule}
+% Create a shortcut for a full-width dashed line
+\newcommand{\blankline}{%
+    \leavevmode % Ensure we are in a paragraph
+    \ifdim\leftskip<\textwidth % Check if there is room
+        \hdashrule[0.5ex]{\fill}{0.5pt}{2pt 2pt}% Fill the rest of the current line
+    \fi
+    \par\noindent % Move to the next line
+    \vspace{1mm} % Small gap
+    \hdashrule{\textwidth}{0.5pt}{2pt 2pt}% Provide at least one guaranteed full line
+    \par\vspace{2mm} % Space before the next question
+}
+
+\usepackage[absolute,overlay]{textpos}
+% Set the grid units (e.g., 1cm)
+\setlength{\TPHorizModule}{1cm}
+\setlength{\TPVertModule}{1cm}
+
+\usepackage{enumitem}
+\setlist[enumerate]{label=\arabic*., itemsep=2em, font=\bfseries}
+
+\usepackage[autostyle=true]{csquotes}
+
+\usepackage{xcolor} % Required for colors
+
+% Red-Letter text command: \redletter{text}
+%\newcommand{\redletter}[1]{\textcolor{red}{\textit{#1}}}
+\newcommand{\redletter}[1]{\textbf{\emph{#1}}} % Bold to save on "page with color" charges.
+% or environment: \begin{redletterblock} ... \end{redletterblock}
+\newenvironment{redletterblock}
+    {\color{red}\itshape}
+    {\color{black}\upshape}
+
+% Print LORD in small caps.
+\newcommand{\LORD}{L\textsc{ord}}
+
+\setlength{\parindent}{0pt}
